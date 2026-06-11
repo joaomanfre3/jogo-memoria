@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Tema lúdico com acento índigo sobre fundo suave */
+  --color-ink: #1f1b3a;
+  --color-accent: #6366f1; /* índigo */
+  --color-paper: #eef0fb;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  color: var(--color-ink);
+  background:
+    radial-gradient(80% 50% at 50% -5%, #dfe2fb 0%, transparent 60%),
+    var(--color-paper);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #c7d2fe;
+  color: #1f1b3a;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carta com efeito de virar em 3D */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+}
+.card-3d.flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
